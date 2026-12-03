@@ -17,13 +17,34 @@
 // stand in for /bot and /output:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
+
+// Validate POSTS.json before copying: it must name 1 to 4 posts as
+// {"posts": ["https://x.com/<handle>/status/<id>", ...]}. A bad list is
+// refused by the house before grading, so fail loudly here instead.
+let posts: unknown;
+try {
+  posts = JSON.parse(readFileSync(join(BOT_DIR, 'POSTS.json'), 'utf8'));
+} catch (err) {
+  console.error(`POSTS.json could not be read from ${BOT_DIR}: ${(err as Error).message}`);
+  process.exit(1);
+}
+const list = (posts as { posts?: unknown }).posts;
+if (
+  !Array.isArray(list) ||
+  list.length < 1 ||
+  list.length > 4 ||
+  list.some((u) => typeof u !== 'string' || u.length === 0)
+) {
+  console.error('POSTS.json must hold {"posts": [...]} with 1 to 4 non-empty post URLs.');
+  process.exit(1);
+}
 
 try {
   copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
