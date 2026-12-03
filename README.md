@@ -1,5 +1,9 @@
 # Boost make.fun's newest posts on X
 
+[![make.fun · boost-x-daily-20261203-0800](https://make.fun/badge/boost-x-daily-20261203-0800.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+[![rank](https://make.fun/badge/boost-x-daily-20261203-0800/GBNK619/boost-x-daily-20261203/rank.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+[![reward](https://make.fun/badge/boost-x-daily-20261203-0800/GBNK619/boost-x-daily-20261203/reward.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261203-0800)
+
 Entry for the make.fun bounty **boost-x-daily-20261203-0800** ("Boost
 make.fun's newest posts on X"). The pot is $100 shared across the top 50
 places. The bounty opens 3 Dec 2026 15:00 WIB and closes 4 Dec 2026
@@ -55,9 +59,8 @@ of Chrome screenshots.
 directory and exits 0. Nothing it writes is scored: the house reads
 `POSTS.json` from the repository and the posts from X.
 
-`POSTS.json` still holds a placeholder address. It is replaced with the
-real post addresses once Gideon posts from @FateValentineID and shares
-the post URLs, and only then is the entry submitted.
+`POSTS.json` holds the four real post addresses, posted by Gideon from
+@FateValentineID on 3 Dec 2026.
 
 ## Run it locally
 
